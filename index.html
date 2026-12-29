@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gore Gaming 🎄</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#07140f;--card:#10241b;--line:#2b4a39;--text:#f3f7f2;--muted:#9fb8aa;--red:#d7263d;--gold:#ffd166;--green:#1f8a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);line-height:1.55;min-height:100vh;
+ background:radial-gradient(circle at 50% -10%,#1b4a38,transparent 60%),var(--bg);padding-bottom:60px}
+.garland{display:flex;justify-content:space-between;overflow:hidden;height:22px;border-top:2px solid #35503f;padding:0 6px}
+.garland i{width:10px;height:15px;border-radius:50%;flex:none;animation:blink 1.4s infinite alternate}
+.garland i:nth-child(4n+1){background:#ff4d5e;color:#ff4d5e}.garland i:nth-child(4n+2){background:#ffd166;color:#ffd166;animation-delay:.35s}
+.garland i:nth-child(4n+3){background:#4dd8ff;color:#4dd8ff;animation-delay:.7s}.garland i:nth-child(4n){background:#54e38e;color:#54e38e;animation-delay:1.05s}
+.garland i{box-shadow:0 0 12px currentColor}
+@keyframes blink{to{opacity:.3}}
+.snow{position:fixed;top:-20px;pointer-events:none;z-index:40;color:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{text-align:center;padding:18px 0 12px}
+h1{font-size:2rem;color:var(--gold);cursor:pointer}
+header p{color:var(--muted)}
+button{font:inherit;font-weight:700;cursor:pointer;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+button:disabled{opacity:.6}
+.red{background:var(--red);border-color:var(--red)}.green{background:var(--green);border-color:var(--green)}
+.top{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px}
+.pills button{white-space:nowrap;border-radius:999px;font-size:.9rem;padding:7px 14px}
+.pills button.on{background:var(--red);border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid #fff;border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:0 12px 30px #0007}
+.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.meta span.b{background:#1d3b2c;color:var(--gold);border-radius:6px;padding:0 8px}
+.card h2{font-size:1.55rem;line-height:1.3;margin-bottom:10px;overflow-wrap:anywhere}
+.body{font-size:1.12rem;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:14px}
+.card img{display:block;width:100%;max-height:640px;object-fit:contain;background:#06100b;border-radius:12px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.heat.on{background:var(--red);border-color:var(--gold)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+dialog{margin:auto;width:min(480px,94vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--text);border:2px solid var(--gold);border-radius:18px;padding:20px}
+dialog::backdrop{background:#000b}
+dialog h3{margin-bottom:12px}
+input,textarea,select{width:100%;font:inherit;background:#081710;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:10px}
+textarea{min-height:130px;resize:vertical}
+.msg{color:var(--gold);margin-top:8px;min-height:1.2em}
+footer{text-align:center;margin-top:30px}
+footer button{background:none;border:0;color:var(--muted);font-weight:400;font-size:.85rem}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="garland" id="garland"></div>
+<div class="wrap">
+  <header>
+    <h1 id="logo">🎄 GORE GAMING 🔥</h1>
+    <p>Игры, из-за которых горит. Даже под Новый год.</p>
+    <div class="top">
+      <button class="red" id="newBtn">🎅 Предложить пост</button>
+      <button class="green hide" id="modBtn">🛡 Модерация</button>
+    </div>
+  </header>
+  <div class="pills" id="pills"></div>
+  <main id="list"><div class="empty">Загрузка...</div></main>
+  <footer><button id="authBtn">Вход админа</button></footer>
+</div>
+
+<dialog id="postBox">
+  <form id="postForm">
+    <h3>Пост на проверку</h3>
+    <input id="author" placeholder="Твой ник" maxlength="30">
+    <select id="game"></select>
+    <select id="tag"><option>Рандом</option><option>Читеры</option><option>Тиммейты</option><option>Баланс</option><option>Слил лут</option><option>Баги</option></select>
+    <input id="title" placeholder="Заголовок" maxlength="120" required>
+    <textarea id="content" placeholder="Расскажи, как сгорело..." maxlength="5000" required></textarea>
+    <label>Фото (не обязательно):</label>
+    <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    <div class="row"><button type="button" data-close>Отмена</button><button class="red" id="sendBtn">Отправить админу</button></div>
+    <div class="msg" id="postMsg"></div>
+  </form>
+</dialog>
+
+<dialog id="authBox">
+  <form id="authForm">
+    <h3>Вход админа</h3>
+    <input id="email" type="email" placeholder="Почта" required>
+    <input id="pass" type="password" placeholder="Пароль" required>
+    <div class="row"><button type="button" data-close>Отмена</button><button class="red">Войти</button></div>
+    <div class="msg" id="authMsg"></div>
+  </form>
+</dialog>
+
+<script>
+const URL_DB = 'https://hjwttwqxncuphasxemrh.supabase.co';
+const KEY = 'sb_publishable_bVZGB3dHQnG6zqeW43jAdA_vFzb-BXe';
+const ADMIN = 'v41657347@gmail.com';
+const GAMES = ['War Thunder', 'Rust', 'Arena Breakout', 'DayZ', 'CS2', 'Dota 2'];
+
+const $ = id => document.getElementById(id);
+$('garland').innerHTML = '<i></i>'.repeat(30);
+for (let i = 0; i < 30; i++) {
+  const s = document.createElement('div');
+  s.className = 'snow'; s.textContent = '❄';
+  s.style.cssText = `left:${Math.random()*100}vw;font-size:${8+Math.random()*14}px;opacity:${.2+Math.random()*.5};animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
+  document.body.appendChild(s);
+}
+
+const db = supabase.createClient(URL_DB, KEY);
+let game = 'Все игры', moderation = false, admin = false;
+
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const liked = () => { try { return new Set(JSON.parse(localStorage.getItem('liked') || '[]')); } catch { return new Set(); } };
+const saveLiked = s => { try { localStorage.setItem('liked', JSON.stringify([...s])); } catch {} };
+
+function drawPills() {
+  $('pills').innerHTML = ['Все игры', ...GAMES].map(g => `<button class="${g === game ? 'on' : ''}" data-game="${g}">${g}</button>`).join('');
+}
+
+let loadNo = 0;
+async function load() {
+  const my = ++loadNo;
+  $('pills').classList.toggle('hide', moderation);
+  $('modBtn').textContent = moderation ? '← Лента' : '🛡 Модерация';
+  let q = db.from('posts').select('*').eq('status', moderation ? 'pending' : 'approved')
+    .order('created_at', { ascending: false }).limit(100);
+  if (!moderation && game !== 'Все игры') q = q.eq('game', game);
+  const { data, error } = await q;
+  if (my !== loadNo) return;
+  if (error) { $('list').innerHTML = `<div class="empty">Ошибка: ${esc(error.message)}</div>`; return; }
+  if (!data.length) {
+    $('list').innerHTML = `<div class="empty">${moderation ? 'Проверять нечего.' : 'Пока никто не сгорел. Будь первым!'}</div>`;
+    return;
+  }
+  const mine = liked();
+  $('list').innerHTML = data.map(p => `
+    <article class="card">
+      <div class="meta"><span class="b">${esc(p.game)}</span><span class="b">${esc(p.tag)}</span>
+        <span>${esc(p.author_name)}</span><span>${new Date(p.created_at).toLocaleString('ru-RU')}</span></div>
+      <h2>${esc(p.title)}</h2>
+      <div class="body">${esc(p.content)}</div>
+      ${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy">` : ''}
+      <div class="row">
+        ${p.status === 'approved' ? `<button class="heat ${mine.has(p.id) ? 'on' : ''}" data-heat="${p.id}">🔥 Сгорел: <b>${p.heat_count}</b></button>` : '<span></span>'}
+        ${admin ? `<span>
+          ${p.status === 'pending' ? `<button class="green" data-ok="${p.id}">✓ Одобрить</button>` : ''}
+          <button data-del="${p.id}" data-img="${esc(p.image_url || '')}">🗑 Удалить</button></span>` : ''}
+      </div>
+    </article>`).join('');
+}
+
+$('pills').onclick = e => { const b = e.target.closest('[data-game]'); if (b) { game = b.dataset.game; drawPills(); load(); } };
+
+$('list').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.disabled = true;
+  if (b.dataset.heat) {
+    const id = Number(b.dataset.heat);
+    const { data, error } = await db.rpc('toggle_heat', { p_post_id: id });
+    if (error) alert('Ошибка: ' + error.message);
+    else {
+      b.querySelector('b').textContent = data.count;
+      b.classList.toggle('on', data.voted);
+      const s = liked(); data.voted ? s.add(id) : s.delete(id); saveLiked(s);
+    }
+    b.disabled = false;
+    return;
+  }
+  if (b.dataset.ok) {
+    const { error } = await db.from('posts').update({ status: 'approved' }).eq('id', b.dataset.ok);
+    if (error) alert('Ошибка: ' + error.message);
+  } else if (b.dataset.del) {
+    if (!confirm('Точно удалить?')) { b.disabled = false; return; }
+    const { error } = await db.from('posts').delete().eq('id', b.dataset.del);
+    if (error) alert('Ошибка: ' + error.message);
+    else if (b.dataset.img) await db.storage.from('post-images').remove([b.dataset.img.split('/').pop()]);
+  }
+  load();
+};
+
+// Сжимает большое фото с телефона перед загрузкой (гифки не трогает)
+async function shrink(file) {
+  if (file.type === 'image/gif') return file;
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('не получилось сжать фото')), 'image/jpeg', .85));
+}
+
+$('postForm').onsubmit = async e => {
+  e.preventDefault();
+  const msg = $('postMsg'), title = $('title').value.trim(), content = $('content').value.trim();
+  if (!title || !content) { msg.textContent = 'Заполни заголовок и текст.'; return; }
+  $('sendBtn').disabled = true; msg.textContent = 'Отправляем...';
+  try {
+    let image_url = null;
+    const file = $('photo').files[0];
+    if (file) {
+      const small = await shrink(file);
+      if (small.size > 5 * 1024 * 1024) throw new Error('фото больше 5 МБ');
+      const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${small.type === 'image/gif' ? 'gif' : 'jpg'}`;
+      const up = await db.storage.from('post-images').upload(name, small, { contentType: small.type });
+      if (up.error) throw up.error;
+      image_url = db.storage.from('post-images').getPublicUrl(name).data.publicUrl;
+    }
+    const { error } = await db.from('posts').insert({
+      author_name: $('author').value.trim() || 'Аноним', game: $('game').value, tag: $('tag').value, title, content, image_url });
+    if (error) throw error;
+    e.target.reset(); msg.textContent = ''; $('postBox').close();
+    alert('Отправлено! Пост появится после проверки админом. 🎄');
+  } catch (err) { msg.textContent = 'Ошибка: ' + err.message; }
+  $('sendBtn').disabled = false;
+};
+
+$('authForm').onsubmit = async e => {
+  e.preventDefault();
+  $('authMsg').textContent = 'Входим...';
+  const { error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
+  if (error) { $('authMsg').textContent = 'Ошибка: ' + error.message; return; }
+  e.target.reset(); $('authMsg').textContent = ''; $('authBox').close();
+};
+
+db.auth.onAuthStateChange((_e, session) => {
+  admin = session?.user?.email === ADMIN;
+  if (!admin) moderation = false;
+  $('modBtn').classList.toggle('hide', !admin);
+  $('authBtn').textContent = session ? 'Выйти' : 'Вход админа';
+  setTimeout(load, 0);
+});
+
+$('authBtn').onclick = () => $('authBtn').textContent === 'Выйти' ? db.auth.signOut() : $('authBox').showModal();
+$('newBtn').onclick = () => $('postBox').showModal();
+$('modBtn').onclick = () => { moderation = !moderation; load(); };
+$('logo').onclick = () => { moderation = false; game = 'Все игры'; drawPills(); load(); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('game').innerHTML = GAMES.map(g => `<option>${g}</option>`).join('');
+drawPills();
+</script>
+</body>
+</html>
