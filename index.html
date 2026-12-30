@@ -372,4 +372,3 @@ $('game').onchange = () => $('ownGame').classList.toggle('hide', $('game').value
 db.rpc('get_nick', { p_token: token }).then(({ data }) => { nick = data || null; showMe(); });
 </script>
 </body>
-</html>
