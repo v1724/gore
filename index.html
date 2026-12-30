@@ -6,75 +6,122 @@
 <title>Gore Gaming 🎄</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#07140f;--card:#10241b;--line:#2b4a39;--text:#f3f7f2;--muted:#9fb8aa;--red:#d7263d;--gold:#ffd166;--green:#1f8a5b}
+:root{--bg:#0b121c;--card:#172231cc;--line:#2c3d55;--text:#eef4fb;--muted:#8fa3ba;--red:#ff5a36;--ice:#67d4ff;--gold:#ffd166;--green:#1f8a5b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);line-height:1.55;min-height:100vh;
- background:radial-gradient(circle at 50% -10%,#1b4a38,transparent 60%),var(--bg);padding-bottom:60px}
-.garland{display:flex;justify-content:space-between;overflow:hidden;height:22px;border-top:2px solid #35503f;padding:0 6px}
-.garland i{width:10px;height:15px;border-radius:50%;flex:none;animation:blink 1.4s infinite alternate}
-.garland i:nth-child(4n+1){background:#ff4d5e;color:#ff4d5e}.garland i:nth-child(4n+2){background:#ffd166;color:#ffd166;animation-delay:.35s}
-.garland i:nth-child(4n+3){background:#4dd8ff;color:#4dd8ff;animation-delay:.7s}.garland i:nth-child(4n){background:#54e38e;color:#54e38e;animation-delay:1.05s}
-.garland i{box-shadow:0 0 12px currentColor}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);line-height:1.5;min-height:100vh;
+ background:radial-gradient(circle at 80% 0%,#26405c,transparent 45%),radial-gradient(circle at 0% 100%,#3a1f26,transparent 45%),var(--bg) fixed;padding:12px 12px 60px}
+.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;font-weight:600;cursor:pointer;color:var(--text);background:#1d2a3c;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+button:hover{border-color:var(--ice)}button:disabled{opacity:.6}
+.red{background:linear-gradient(135deg,var(--red),#d7263d);border-color:transparent}.green{background:var(--green);border-color:var(--green)}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px}
+h1{font-size:1.35rem;cursor:pointer;margin-right:auto;white-space:nowrap}h1 b{color:var(--red);text-shadow:0 0 14px #ff5a3688}h1 span{color:var(--ice)}
+#me{text-align:right;line-height:1.2}#me small{display:block;color:var(--muted);font-weight:400}
+.garland{display:flex;justify-content:space-between;overflow:hidden;height:20px;margin:0 10px 10px;border-top:1px solid #3c5268}
+.garland i{width:8px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor;animation:blink 1.4s infinite alternate;background:currentColor}
+.garland i:nth-child(4n+1){color:#ff4d5e}.garland i:nth-child(4n+2){color:#ffd166;animation-delay:.35s}
+.garland i:nth-child(4n+3){color:#4dd8ff;animation-delay:.7s}.garland i:nth-child(4n){color:#54e38e;animation-delay:1.05s}
 @keyframes blink{to{opacity:.3}}
 .snow{position:fixed;top:-20px;pointer-events:none;z-index:40;color:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
-header{text-align:center;padding:18px 0 12px}
-h1{font-size:2rem;color:var(--gold);cursor:pointer}
-header p{color:var(--muted)}
-button{font:inherit;font-weight:700;cursor:pointer;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
-button:disabled{opacity:.6}
-.red{background:var(--red);border-color:var(--red)}.green{background:var(--green);border-color:var(--green)}
-.top{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.pills{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px}
-.pills button{white-space:nowrap;border-radius:999px;font-size:.9rem;padding:7px 14px}
-.pills button.on{background:var(--red);border-color:var(--gold)}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid #fff;border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:0 12px 30px #0007}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+aside{padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+aside h3{font-size:.95rem;margin-bottom:10px}
+aside button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border-color:transparent;border-radius:10px;padding:8px 10px;margin-bottom:2px}
+aside button.on{border-color:var(--red);box-shadow:0 0 14px #ff5a3655 inset}
+aside button em{margin-left:auto;font-style:normal;color:var(--muted);font-size:.8rem}
+.ny{text-align:center;border:1px solid var(--ice);border-radius:12px;padding:10px;margin-top:12px;font-weight:700}
+.banner{padding:20px;margin-bottom:12px;border-top:6px solid #e8f6ff}
+.banner h2{font-size:1.6rem;overflow-wrap:anywhere}.banner h2 b{color:var(--red)}.banner p{color:var(--muted)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px;flex-wrap:wrap}
+.tabs button.on{border-color:var(--ice);background:#21405a}
+#newBtn{display:block;width:100%;text-align:left;color:var(--muted);padding:14px 18px;border-radius:14px;margin-bottom:14px}
+.card{padding:18px;margin-bottom:16px;border-top:4px solid #e8f6ff}
 .meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-bottom:8px}
-.meta span.b{background:#1d3b2c;color:var(--gold);border-radius:6px;padding:0 8px}
-.card h2{font-size:1.55rem;line-height:1.3;margin-bottom:10px;overflow-wrap:anywhere}
-.body{font-size:1.12rem;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:14px}
-.card img{display:block;width:100%;max-height:640px;object-fit:contain;background:#06100b;border-radius:12px;margin-bottom:14px}
+.badge{border:1px solid var(--red);color:#ffb3a1;border-radius:999px;padding:0 9px}
+.card h2{font-size:1.4rem;line-height:1.3;margin-bottom:8px;overflow-wrap:anywhere}
+.body{font-size:1.08rem;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}
+.card img{display:block;width:100%;max-height:600px;object-fit:contain;background:#070d15;border-radius:12px;margin-bottom:12px;cursor:zoom-in}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.left{display:flex;gap:8px;flex-wrap:wrap}
 .heat.on{background:var(--red);border-color:var(--gold)}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
-dialog{margin:auto;width:min(480px,94vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--text);border:2px solid var(--gold);border-radius:18px;padding:20px}
+dialog{margin:auto;width:min(480px,94vw);max-height:92vh;overflow:auto;background:#172231;color:var(--text);border:2px solid var(--ice);border-radius:18px;padding:20px}
 dialog::backdrop{background:#000b}
-dialog h3{margin-bottom:12px}
-input,textarea,select{width:100%;font:inherit;background:#081710;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:10px}
+dialog h3{margin-bottom:12px}dialog p{color:var(--muted);margin-bottom:10px}
+input,textarea,select{width:100%;font:inherit;background:#0b121c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:10px}
 textarea{min-height:130px;resize:vertical}
-.msg{color:var(--gold);margin-top:8px;min-height:1.2em}
-footer{text-align:center;margin-top:30px}
+.msg{color:var(--gold);margin-top:8px;min-height:1.2em;overflow-wrap:anywhere}
+footer{text-align:center;margin-top:20px}
 footer button{background:none;border:0;color:var(--muted);font-weight:400;font-size:.85rem}
 .hide{display:none!important}
+#burger{display:none}
+@media(max-width:800px){
+ #burger{display:block;padding:6px 12px}
+ .layout{display:block}
+ h1{font-size:1.05rem}
+ #side{position:fixed;left:0;top:0;bottom:0;width:260px;max-height:none;z-index:50;background:#121c29;border-radius:0 16px 16px 0;transform:translateX(-105%);transition:.2s}
+ #side.open{transform:none;box-shadow:0 0 0 100vmax #000a}
+}
 </style>
 </head>
 <body>
-<div class="garland" id="garland"></div>
 <div class="wrap">
-  <header>
-    <h1 id="logo">🎄 GORE GAMING 🔥</h1>
-    <p>Игры, из-за которых горит. Даже под Новый год.</p>
-    <div class="top">
-      <button class="red" id="newBtn">🎅 Предложить пост</button>
-      <button class="green hide" id="modBtn">🛡 Модерация</button>
-    </div>
+  <header class="panel">
+    <button id="burger">☰</button>
+    <h1 id="logo">🔥 <b>GORE</b><span>GAMING</span></h1>
+    <button class="green hide" id="modBtn">🛡 Модерация</button>
+    <button id="me">Выбрать ник</button>
   </header>
-  <div class="pills" id="pills"></div>
-  <main id="list"><div class="empty">Загрузка...</div></main>
-  <footer><button id="authBtn">Вход админа</button></footer>
+  <div class="garland" id="garland"></div>
+  <div class="layout">
+    <aside class="panel" id="side">
+      <h3>🔥 ГОРЯЩИЕ РАЗДЕЛЫ</h3>
+      <div id="games"></div>
+      <div class="ny">🎄 С наступающим 2027!</div>
+    </aside>
+    <div>
+      <div class="panel banner"><h2 id="bannerTitle"></h2><p>Боль, читеры и сгоревшие стулья</p></div>
+      <div class="tabs" id="tabs">
+        <button data-sort="new" class="on">Новое ❄</button><button data-sort="hot">Горячее 🔥</button><button data-sort="top">Топ 🏆</button>
+      </div>
+      <button id="newBtn">🎅 Чем у тебя сегодня подгорело? Написать пост...</button>
+      <main id="list"><div class="empty">Загрузка...</div></main>
+      <footer><button id="authBtn">Вход админа</button></footer>
+    </div>
+  </div>
 </div>
+
+<dialog id="nickBox">
+  <form id="nickForm">
+    <h3>Твой ник</h3>
+    <div id="nickNew">
+      <p>Выбираешь один раз, и он закрепляется за этим телефоном или компом.</p>
+      <input id="nick" placeholder="Например, SoloGamer" maxlength="20">
+      <div class="row"><button type="button" data-close>Отмена</button><button class="red">Забрать ник</button></div>
+      <p style="margin-top:16px">Уже есть ник на другом устройстве? Вставь свой код:</p>
+      <input id="code" placeholder="Код" autocomplete="off">
+      <button type="button" id="codeBtn">Войти по коду</button>
+    </div>
+    <div id="nickMine" class="hide">
+      <p>Ты <b id="nickName"></b>. Секретный код нужен, чтобы перенести ник на другое устройство. Никому его не показывай.</p>
+      <div class="row"><button type="button" data-close>Закрыть</button><button type="button" id="copyCode">Скопировать код</button></div>
+    </div>
+    <div class="msg" id="nickMsg"></div>
+  </form>
+</dialog>
 
 <dialog id="postBox">
   <form id="postForm">
     <h3>Пост на проверку</h3>
-    <input id="author" placeholder="Твой ник" maxlength="30">
     <select id="game"></select>
+    <input id="ownGame" class="hide" placeholder="Название твоей игры" maxlength="40">
     <select id="tag"><option>Рандом</option><option>Читеры</option><option>Тиммейты</option><option>Баланс</option><option>Слил лут</option><option>Баги</option></select>
     <input id="title" placeholder="Заголовок" maxlength="120" required>
     <textarea id="content" placeholder="Расскажи, как сгорело..." maxlength="5000" required></textarea>
     <label>Фото (не обязательно):</label>
-    <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.heic,.heif">
     <div class="row"><button type="button" data-close>Отмена</button><button class="red" id="sendBtn">Отправить админу</button></div>
     <div class="msg" id="postMsg"></div>
   </form>
@@ -94,64 +141,111 @@ footer button{background:none;border:0;color:var(--muted);font-weight:400;font-s
 const URL_DB = 'https://hjwttwqxncuphasxemrh.supabase.co';
 const KEY = 'sb_publishable_bVZGB3dHQnG6zqeW43jAdA_vFzb-BXe';
 const ADMIN = 'v41657347@gmail.com';
-const GAMES = ['War Thunder', 'Rust', 'Arena Breakout', 'DayZ', 'CS2', 'Dota 2'];
+const GAMES = {'War Thunder':'✈️','Rust':'🔨','DayZ':'🧟','Arena Breakout':'🎒','Escape from Tarkov':'🪖','CS2':'🔫','Dota 2':'🧙','League of Legends':'⚔️','Valorant':'🎯','PUBG':'🍳','Fortnite':'🏗️','Apex Legends':'🚀','GTA Online':'🚗','Minecraft':'⛏️','Roblox':'🧱','World of Tanks':'🛡️','Elden Ring':'💍','Dark Souls':'💀','Brawl Stars':'⭐','Mobile Legends':'📱'};
+const ALL = 'Все игры';
 
 const $ = id => document.getElementById(id);
-$('garland').innerHTML = '<i></i>'.repeat(30);
+$('garland').innerHTML = '<i></i>'.repeat(36);
 for (let i = 0; i < 30; i++) {
   const s = document.createElement('div');
   s.className = 'snow'; s.textContent = '❄';
-  s.style.cssText = `left:${Math.random()*100}vw;font-size:${8+Math.random()*14}px;opacity:${.2+Math.random()*.5};animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
+  s.style.cssText = `left:${Math.random()*100}vw;font-size:${8+Math.random()*14}px;opacity:${.15+Math.random()*.4};animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;
   document.body.appendChild(s);
 }
 
 const db = supabase.createClient(URL_DB, KEY);
-let game = 'Все игры', moderation = false, admin = false;
+let game = ALL, sort = 'new', moderation = false, admin = false, nick = null;
+let only = Number(new URLSearchParams(location.search).get('p')) || null;
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const liked = () => { try { return new Set(JSON.parse(localStorage.getItem('liked') || '[]')); } catch { return new Set(); } };
-const saveLiked = s => { try { localStorage.setItem('liked', JSON.stringify([...s])); } catch {} };
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const liked = () => { try { return new Set(JSON.parse(read('liked') || '[]')); } catch { return new Set(); } };
+let token = read('token');
+if (!token) { token = crypto.randomUUID(); write('token', token); }
 
-function drawPills() {
-  $('pills').innerHTML = ['Все игры', ...GAMES].map(g => `<button class="${g === game ? 'on' : ''}" data-game="${g}">${g}</button>`).join('');
+async function showMe() {
+  let karma = 0;
+  if (nick) {
+    const { data } = await db.from('posts').select('heat_count').eq('status', 'approved').eq('author_name', nick);
+    karma = (data || []).reduce((a, p) => a + (p.heat_count || 0), 0);
+  }
+  $('me').innerHTML = nick ? `${esc(nick)}<small>${karma} 🔥</small>` : 'Выбрать ник';
+  $('nickNew').classList.toggle('hide', !!nick);
+  $('nickMine').classList.toggle('hide', !nick);
+  $('nickName').textContent = nick || '';
 }
 
 let loadNo = 0;
 async function load() {
   const my = ++loadNo;
-  $('pills').classList.toggle('hide', moderation);
   $('modBtn').textContent = moderation ? '← Лента' : '🛡 Модерация';
-  let q = db.from('posts').select('*').eq('status', moderation ? 'pending' : 'approved')
-    .order('created_at', { ascending: false }).limit(100);
-  if (!moderation && game !== 'Все игры') q = q.eq('game', game);
-  const { data, error } = await q;
+  const { data, error } = await db.from('posts').select('*').eq('status', moderation ? 'pending' : 'approved')
+    .order('created_at', { ascending: false }).limit(500);
   if (my !== loadNo) return;
   if (error) { $('list').innerHTML = `<div class="empty">Ошибка: ${esc(error.message)}</div>`; return; }
-  if (!data.length) {
-    $('list').innerHTML = `<div class="empty">${moderation ? 'Проверять нечего.' : 'Пока никто не сгорел. Будь первым!'}</div>`;
+
+  // меню слева: готовые игры + те, что люди добавили сами (после одобрения)
+  const count = {};
+  if (!moderation) data.forEach(p => count[p.game] = (count[p.game] || 0) + 1);
+  const names = [...new Set([...Object.keys(GAMES), ...Object.keys(count)])];
+  $('games').innerHTML = [ALL, ...names].map(g =>
+    `<button class="${g === game ? 'on' : ''}" data-game="${esc(g)}"><span>${g === ALL ? '🎮' : GAMES[g] || '🕹️'}</span>${esc(g)}<em>${count[g] || ''}</em></button>`).join('');
+  $('bannerTitle').innerHTML = moderation ? 'Очередь на проверку' : `${esc(game)} — <b>ПРИГОРЕЛО!</b>`;
+
+  let posts = data;
+  if (!moderation) {
+    if (only) posts = posts.filter(p => p.id === only);
+    else if (game !== ALL) posts = posts.filter(p => p.game === game);
+    const hot = p => (p.heat_count + 1) / Math.pow((Date.now() - new Date(p.created_at)) / 36e5 + 2, 1.5);
+    if (sort === 'top') posts = [...posts].sort((a, b) => b.heat_count - a.heat_count);
+    if (sort === 'hot') posts = [...posts].sort((a, b) => hot(b) - hot(a));
+  }
+  const back = only && !moderation ? '<div class="empty"><button data-all="1">← Все посты</button></div>' : '';
+  if (!posts.length) {
+    $('list').innerHTML = back + `<div class="empty">${moderation ? 'Проверять нечего.' : 'Пока никто не сгорел. Будь первым!'}</div>`;
     return;
   }
   const mine = liked();
-  $('list').innerHTML = data.map(p => `
+  $('list').innerHTML = back + posts.map(p => `
     <article class="card">
-      <div class="meta"><span class="b">${esc(p.game)}</span><span class="b">${esc(p.tag)}</span>
-        <span>${esc(p.author_name)}</span><span>${new Date(p.created_at).toLocaleString('ru-RU')}</span></div>
+      <div class="meta"><b>${esc(p.author_name)}</b><span>${esc(p.game)}</span><span>${new Date(p.created_at).toLocaleString('ru-RU')}</span><span class="badge">${esc(p.tag)}</span></div>
       <h2>${esc(p.title)}</h2>
       <div class="body">${esc(p.content)}</div>
       ${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy">` : ''}
       <div class="row">
-        ${p.status === 'approved' ? `<button class="heat ${mine.has(p.id) ? 'on' : ''}" data-heat="${p.id}">🔥 Сгорел: <b>${p.heat_count}</b></button>` : '<span></span>'}
-        ${admin ? `<span>
+        <span class="left">${p.status === 'approved' ? `<button class="heat ${mine.has(p.id) ? 'on' : ''}" data-heat="${p.id}">🔥 Сгорел: <b>${p.heat_count}</b></button>
+          <button data-share="${p.id}">↗ Поделиться</button>` : ''}</span>
+        ${admin ? `<span class="left">
           ${p.status === 'pending' ? `<button class="green" data-ok="${p.id}">✓ Одобрить</button>` : ''}
           <button data-del="${p.id}" data-img="${esc(p.image_url || '')}">🗑 Удалить</button></span>` : ''}
       </div>
     </article>`).join('');
 }
 
-$('pills').onclick = e => { const b = e.target.closest('[data-game]'); if (b) { game = b.dataset.game; drawPills(); load(); } };
+function leaveSingle() { only = null; history.replaceState(null, '', location.pathname); }
+
+$('games').onclick = e => {
+  const b = e.target.closest('[data-game]'); if (!b) return;
+  game = b.dataset.game; moderation = false; leaveSingle(); $('side').classList.remove('open'); load();
+};
+$('tabs').onclick = e => {
+  const b = e.target.closest('[data-sort]'); if (!b) return;
+  sort = b.dataset.sort; [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b)); load();
+};
+$('burger').onclick = e => { e.stopPropagation(); $('side').classList.toggle('open'); };
+document.addEventListener('click', e => { if (!$('side').contains(e.target)) $('side').classList.remove('open'); });
 
 $('list').onclick = async e => {
+  if (e.target.tagName === 'IMG') { window.open(e.target.src, '_blank'); return; }
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.all) { leaveSingle(); load(); return; }
+  if (b.dataset.share) {
+    const link = `${location.origin}${location.pathname}?p=${b.dataset.share}`;
+    try { await navigator.clipboard.writeText(link); b.textContent = '✓ Ссылка скопирована'; }
+    catch { prompt('Скопируй ссылку:', link); }
+    return;
+  }
   b.disabled = true;
   if (b.dataset.heat) {
     const id = Number(b.dataset.heat);
@@ -160,7 +254,7 @@ $('list').onclick = async e => {
     else {
       b.querySelector('b').textContent = data.count;
       b.classList.toggle('on', data.voted);
-      const s = liked(); data.voted ? s.add(id) : s.delete(id); saveLiked(s);
+      const s = liked(); data.voted ? s.add(id) : s.delete(id); write('liked', JSON.stringify([...s]));
     }
     b.disabled = false;
     return;
@@ -177,10 +271,46 @@ $('list').onclick = async e => {
   load();
 };
 
+$('nickForm').onsubmit = async e => {
+  e.preventDefault();
+  if (nick) return;
+  $('nickMsg').textContent = 'Проверяем...';
+  const { data, error } = await db.rpc('claim_nick', { p_token: token, p_nick: $('nick').value });
+  if (error) { $('nickMsg').textContent = error.message; return; }
+  nick = data; $('nickMsg').textContent = ''; $('nickBox').close(); showMe();
+};
+$('codeBtn').onclick = async () => {
+  const code = $('code').value.trim();
+  const { data, error } = await db.rpc('get_nick', { p_token: code });
+  if (error || !data) { $('nickMsg').textContent = 'Такой код не найден'; return; }
+  token = code; nick = data; write('token', token); $('nickMsg').textContent = ''; showMe();
+};
+$('copyCode').onclick = async () => {
+  try { await navigator.clipboard.writeText(token); $('nickMsg').textContent = 'Код скопирован'; }
+  catch { $('nickMsg').textContent = token; }
+};
+
+const loadScript = src => new Promise((ok, no) => {
+  const t = document.createElement('script');
+  t.src = src; t.onload = ok; t.onerror = no;
+  document.head.appendChild(t);
+});
+
 // Сжимает большое фото с телефона перед загрузкой (гифки не трогает)
 async function shrink(file) {
   if (file.type === 'image/gif') return file;
-  const img = await createImageBitmap(file);
+  let img;
+  try { img = await createImageBitmap(file); }
+  catch {
+    // Браузер не читает формат (обычно HEIC): пробуем переделать в JPG
+    try {
+      await loadScript('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js');
+      const out = await heic2any({ blob: file, toType: 'image/jpeg', quality: .9 });
+      img = await createImageBitmap(Array.isArray(out) ? out[0] : out);
+    } catch {
+      throw new Error('это фото не читается. Открой его, сделай скриншот и отправь скриншот.');
+    }
+  }
   const k = Math.min(1, 1600 / Math.max(img.width, img.height));
   const c = document.createElement('canvas');
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
@@ -190,8 +320,10 @@ async function shrink(file) {
 
 $('postForm').onsubmit = async e => {
   e.preventDefault();
+  const gameName = $('game').value === 'own' ? $('ownGame').value.trim() : $('game').value;
   const msg = $('postMsg'), title = $('title').value.trim(), content = $('content').value.trim();
   if (!title || !content) { msg.textContent = 'Заполни заголовок и текст.'; return; }
+  if (gameName.length < 2) { msg.textContent = 'Напиши название игры.'; return; }
   $('sendBtn').disabled = true; msg.textContent = 'Отправляем...';
   try {
     let image_url = null;
@@ -204,10 +336,10 @@ $('postForm').onsubmit = async e => {
       if (up.error) throw up.error;
       image_url = db.storage.from('post-images').getPublicUrl(name).data.publicUrl;
     }
-    const { error } = await db.from('posts').insert({
-      author_name: $('author').value.trim() || 'Аноним', game: $('game').value, tag: $('tag').value, title, content, image_url });
+    const { error } = await db.rpc('create_post', {
+      p_token: token, p_game: gameName, p_tag: $('tag').value, p_title: title, p_content: content, p_image: image_url });
     if (error) throw error;
-    e.target.reset(); msg.textContent = ''; $('postBox').close();
+    e.target.reset(); $('ownGame').classList.add('hide'); msg.textContent = ''; $('postBox').close();
     alert('Отправлено! Пост появится после проверки админом. 🎄');
   } catch (err) { msg.textContent = 'Ошибка: ' + err.message; }
   $('sendBtn').disabled = false;
@@ -230,12 +362,14 @@ db.auth.onAuthStateChange((_e, session) => {
 });
 
 $('authBtn').onclick = () => $('authBtn').textContent === 'Выйти' ? db.auth.signOut() : $('authBox').showModal();
-$('newBtn').onclick = () => $('postBox').showModal();
-$('modBtn').onclick = () => { moderation = !moderation; load(); };
-$('logo').onclick = () => { moderation = false; game = 'Все игры'; drawPills(); load(); };
+$('me').onclick = () => { $('nickMsg').textContent = ''; $('nickBox').showModal(); };
+$('newBtn').onclick = () => nick ? $('postBox').showModal() : $('nickBox').showModal();
+$('modBtn').onclick = () => { moderation = !moderation; leaveSingle(); load(); };
+$('logo').onclick = () => { moderation = false; game = ALL; leaveSingle(); load(); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-$('game').innerHTML = GAMES.map(g => `<option>${g}</option>`).join('');
-drawPills();
+$('game').innerHTML = Object.keys(GAMES).map(g => `<option>${g}</option>`).join('') + '<option value="own">✏️ Своя игра...</option>';
+$('game').onchange = () => $('ownGame').classList.toggle('hide', $('game').value !== 'own');
+db.rpc('get_nick', { p_token: token }).then(({ data }) => { nick = data || null; showMe(); });
 </script>
 </body>
 </html>
